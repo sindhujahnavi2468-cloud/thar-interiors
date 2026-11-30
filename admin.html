@@ -162,7 +162,6 @@ const cat = () => DATA.categories.find(c => c.id === curCat) || DATA.categories[
 function showApp() { $('login').style.display = 'none'; $('app').style.display = 'block'; init(); }
 $('lf').addEventListener('submit', e => { e.preventDefault(); if ($('pw').value === CONFIG.ADMIN_PASSWORD) { sessionStorage.setItem('thar_admin', '1'); showApp(); } else $('le').textContent = 'Wrong password. Try again.'; });
 $('logout').onclick = () => { sessionStorage.removeItem('thar_admin'); location.reload(); };
-if (sessionStorage.getItem('thar_admin') === '1') showApp();
 
 /* load / save */
 const setStatus = (t, c) => { $('status').textContent = t; $('status').className = c || ''; };
@@ -347,6 +346,7 @@ $('tabs').addEventListener('click', e => {
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + b.dataset.t));
 });
 window.addEventListener('beforeunload', e => { if (timer) { e.preventDefault(); e.returnValue = ''; } });
+if (sessionStorage.getItem('thar_admin') === '1') showApp();
 </script>
 </body>
 </html>
