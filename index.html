@@ -235,7 +235,7 @@ let DATA = JSON.parse(JSON.stringify(DEFAULTS)), flt = 'all', VIS = [], cur = 0;
 async function loadData() {
   if (!CONFIG.JSONBIN_ID || CONFIG.JSONBIN_ID.startsWith('YOUR_')) return;
   try {
-    const r = await fetch('https://api.jsonbin.io/v3/b/' + CONFIG.JSONBIN_ID + '/latest', { headers: { 'X-Bin-Meta': 'false' } });
+    const r = await fetch('https://api.jsonbin.io/v3/b/' + CONFIG.JSONBIN_ID + '/latest', { headers: { 'X-Access-Key': CONFIG.JSONBIN_KEY, 'X-Bin-Meta': 'false' } });
     if (!r.ok) throw new Error(r.status);
     const rec = await r.json(), L = k => Array.isArray(rec[k]) ? rec[k] : DEFAULTS[k];
     DATA = { settings: Object.assign({}, DEFAULTS.settings, rec.settings || {}), categories: Array.isArray(rec.categories) && rec.categories.length ? rec.categories : DEFAULTS.categories, stats: L('stats'), reviews: L('reviews'), services: L('services'), faqs: L('faqs') };
